@@ -320,7 +320,7 @@ void ReadALConfig(void) noexcept
             LoadConfigFromFile(f);
     }
 }
-#elif Rtt_NINTENDO_ENV
+#elif Rtt_NXS_ENV
 void ReadALConfig(void) noexcept
 {
 }

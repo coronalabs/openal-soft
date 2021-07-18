@@ -489,7 +489,7 @@ const PathNamePair &GetProcBinary()
     if(!ret.fname.empty() || !ret.path.empty())
         return ret;
 
-#if !defined(Rtt_NINTENDO_ENV)
+#if !defined(Rtt_NXS_ENV)
     al::vector<char> pathname;
 #ifdef __FreeBSD__
     size_t pathlen;
