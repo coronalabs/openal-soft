@@ -1,7 +1,7 @@
 # CMake build file list for OpenAL
 
-CMAKE_MINIMUM_REQUIRED(VERSION 3.0.2)
-set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384")
+CMAKE_MINIMUM_REQUIRED(VERSION 3.13)
+
 PROJECT(OpenAL)
 
 IF(COMMAND CMAKE_POLICY)
@@ -1313,6 +1313,12 @@ ELSE()
     ENDIF()
 
     ADD_LIBRARY(${IMPL_TARGET} SHARED ${COMMON_OBJS} ${OPENAL_OBJS} ${ALC_OBJS})
+    if(ANDROID AND (ANDROID_ABI STREQUAL "arm64-v8a" OR ANDROID_ABI STREQUAL "x86_64"))
+        # NDK version < 28
+        target_link_options(${IMPL_TARGET} PRIVATE "-Wl,-z,max-page-size=16384")
+        # NDK version <= 22
+        target_link_options(${IMPL_TARGET} PRIVATE "-Wl,-z,common-page-size=16384")
+    endif()
     IF(WIN32)
         SET_TARGET_PROPERTIES(${IMPL_TARGET} PROPERTIES PREFIX "")
     ENDIF()
